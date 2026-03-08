@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>电梯超重王</title>
+  <meta name="description" content="电梯超重王：魔性办公室电梯管理微信 H5 小游戏">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="screen active">
+      <div class="card hero">
+        <p class="tag">纯静态 H5 / 单局高分挑战</p>
+        <h1>电梯超重王</h1>
+        <p class="subtitle">老板、外卖员、搬货大叔都堵在门口。<br>你的一次点击，决定今天谁先上楼。</p>
+        <div class="high-record">
+          <p>历史最高分</p>
+          <strong id="bestScoreStart">0</strong>
+          <p id="bestFloorStart">最高楼层：0 层</p>
+        </div>
+        <button id="startBtn" class="btn btn-primary big">开始摸鱼（认真版）</button>
+        <p class="tips">玩法：快速点 <b>放进来</b> 或 <b>别挤了</b>，控住重量、情绪和时间，冲更高楼层。</p>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="hud card">
+        <div class="hud-row">
+          <div><span>分数</span><strong id="scoreText">0</strong></div>
+          <div><span>楼层</span><strong id="floorText">1</strong></div>
+          <div><span>连击</span><strong id="comboText">x0</strong></div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-label">
+            <span>总倒计时</span>
+            <b id="timeText">75.0s</b>
+          </div>
+          <div class="meter"><i id="timeBar"></i></div>
+        </div>
+        <div class="meter-block">
+          <div class="meter-label">
+            <span>本层发车</span>
+            <b id="floorTimeText">9.0s</b>
+          </div>
+          <div class="meter"><i id="floorTimeBar"></i></div>
+        </div>
+        <div class="hud-row">
+          <div><span>电梯重量</span><strong id="weightText">0 / 700 kg</strong></div>
+          <div><span>乘客情绪</span><strong id="moodText">70</strong></div>
+          <div><span>已送达</span><strong id="deliveredText">0</strong></div>
+        </div>
+      </div>
+
+      <div class="passenger card" id="passengerCard">
+        <p class="door-title">电梯门口</p>
+        <div class="passenger-main">
+          <div class="avatar" id="passengerEmoji">🙂</div>
+          <div>
+            <h2 id="passengerName">普通打工人</h2>
+            <p id="passengerDesc">请求上楼打卡，体重 70kg。</p>
+            <p class="weight" id="passengerWeight">预计增加：70kg</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions card">
+        <button id="acceptBtn" class="btn btn-success big">放进来</button>
+        <button id="rejectBtn" class="btn btn-danger big">别挤了</button>
+      </div>
+
+      <div class="skills card">
+        <p class="skill-title">应急技能</p>
+        <div class="skill-grid">
+          <button id="skillClear" class="btn btn-skill">强制清客 <span id="clearMeta">1</span></button>
+          <button id="skillBluff" class="btn btn-skill">忽悠一下 <span id="bluffMeta">1</span></button>
+          <button id="skillBuffer" class="btn btn-skill">超载缓冲 <span id="bufferMeta">0</span></button>
+        </div>
+      </div>
+
+      <div class="log card" id="logBox">欢迎上岗，今天的 KPI 是：别让电梯炸了。</div>
+    </section>
+
+    <section id="eventScreen" class="screen overlay">
+      <div class="card event-card">
+        <p class="tag">规则事件：写字楼物业改造中</p>
+        <h2 id="eventTitle">第 3 层福利三选一</h2>
+        <p id="eventDesc">三选一升级，选完继续冲分。</p>
+        <div id="upgradeOptions" class="upgrade-options"></div>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen">
+      <div class="card hero">
+        <p class="tag">本局结算</p>
+        <h2 id="resultTitle">今日电梯没炸，值得加鸡腿</h2>
+        <p id="resultStats">得分 0，送达 0 人，抵达 0 层。</p>
+        <p id="resultReason">-</p>
+        <div class="high-record">
+          <p>历史最高分</p>
+          <strong id="bestScoreEnd">0</strong>
+          <p id="bestFloorEnd">最高楼层：0 层</p>
+        </div>
+
+        <div class="share-box">
+          <p>复制战绩文案发群：</p>
+          <textarea id="shareText" readonly></textarea>
+          <button id="copyBtn" class="btn btn-primary">复制文案</button>
+        </div>
+
+        <button id="restartBtn" class="btn btn-success big">再来一局</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
